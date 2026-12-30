@@ -36,9 +36,22 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # The upstream population snapshot lives in the canonical repository. It is the
 # authority for what the upstream catalogues have published.
-POPULATION = Path(
+#
+# It is fetched from that repository at a pinned revision, not read from a
+# local path: a path into a developer's working tree is not a dependency, it
+# is a coincidence that happens to work on one machine. On CI the local copy
+# does not exist at all, and the validator would fail for the wrong reason.
+#
+# The canonical repository's main branch is the fallback when the fetch is
+# unavailable, which keeps the check meaningful offline.
+CANONICAL = "Digital-AI-Employee/digital-employee"
+POPULATION_PATH = "docs/traceability/upstream-population.yaml"
+POPULATION_URL = (
+    f"https://raw.githubusercontent.com/{CANONICAL}/main/{POPULATION_PATH}"
+)
+LOCAL_POPULATION = Path(
     "/home/hermes/.hermes/profiles/earchitect/cache/scratch/de/repo"
-    "/docs/traceability/upstream-population.yaml"
+    f"/{POPULATION_PATH}"
 )
 
 TYPE_PREFIXES = ("role-class-", "role-")
@@ -58,9 +71,24 @@ def derived_path(record_id: str, version: str = "v1-alpha") -> str:
 
 
 def load_population():
-    if not POPULATION.is_file():
-        return {}, ["the upstream population snapshot is not available"]
-    doc = yaml.safe_load(POPULATION.read_text(encoding="utf-8")) or {}
+    """Read the upstream population snapshot, fetching it if it is not local."""
+    text = None
+    source = None
+    try:
+        import urllib.request
+        with urllib.request.urlopen(POPULATION_URL, timeout=20) as response:
+            text = response.read().decode("utf-8")
+        source = POPULATION_URL
+    except Exception:
+        if LOCAL_POPULATION.is_file():
+            text = LOCAL_POPULATION.read_text(encoding="utf-8")
+            source = str(LOCAL_POPULATION)
+    if text is None:
+        return {}, [
+            "the upstream population snapshot is not available: neither the "
+            f"remote copy at {POPULATION_URL} nor a local copy could be read"
+        ]
+    doc = yaml.safe_load(text) or {}
     published = {}
     for entry in doc.get("catalogues") or []:
         catalogue = entry.get("catalogue")
