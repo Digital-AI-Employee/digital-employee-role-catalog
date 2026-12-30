@@ -1,0 +1,46 @@
+version: 1.0.0
+description: 'The upstream artefacts this catalogue consumes. Each is consumed at an immutable revision.
+  The relationship to the upstream role catalogue is one-directional: this catalogue references upstream
+  roles, and upstream does not reference this one.'
+dependencies:
+- name: dea-metamodel
+  repository: technehub-labs/dea-metamodel
+  role: structure and record shape
+  pin: v1.0.0
+  commit: 8da4ebf96f9855a1a1571952f225aaba36951183
+  path: metamodel/dea-metamodel.yaml
+  sha256: 1dbf8ac92193b24ae93cab52f362872324307014e14494dd3f3f71fa17e8d546
+  direction: consumed
+- name: dea-architecture-framework
+  repository: technehub-labs/dea-architecture-framework
+  role: layer allocation and entity lifecycle
+  pin: v0.9.5
+  direction: consumed
+- name: dea-catalog-roles
+  repository: technehub-labs/dea-catalog-roles
+  role: the roles id namespace; the authority for general enterprise roles
+  direction: referenced
+  population: 1252
+  note: This catalogue does NOT duplicate the 1,252 upstream enterprise role records. It holds the Digital
+    Employee specialisation. A Digital Employee role that expresses a responsibility recurring in the
+    wider enterprise is contributed upstream under that catalogue's method rather than held here as a
+    private copy.
+- name: dea-catalog-skills
+  repository: technehub-labs/dea-catalog-skills
+  role: the skills id namespace
+  direction: referenced
+  population: 742
+- name: dea-catalog-actors
+  repository: technehub-labs/dea-catalog-actors
+  role: the actors id namespace; escalation targets and accountable principals
+  direction: referenced
+  population: 9
+- name: dea-catalog-concepts
+  repository: technehub-labs/dea-catalog-concepts
+  role: the concept promotion path
+  direction: referenced
+  note: The Digital Employee concept is an emerging concept until that path completes.
+- name: digital-employee
+  repository: Digital-AI-Employee/digital-employee
+  role: the concept, the specification and the conformance harness
+  direction: referenced

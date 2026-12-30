@@ -1,0 +1,35 @@
+version: 1.0.0
+description: The authorship rule for this repository's published artefacts. Mirrors the upstream reconciliation/authorship-fields.yaml
+  pattern.
+rule:
+  statement: Authorship-bearing fields carry the organisation's authorship value. Agent roles are recorded
+    in the change request chain, not in published artefacts.
+  value: Emmanuel A. Otchere
+  org_value: TechNeHub Labs
+fields:
+- field: author
+  applies_to:
+  - change-requests
+  - docs
+  value: Emmanuel A. Otchere
+- field: owner
+  applies_to:
+  - change-requests
+  - docs
+  value: Emmanuel A. Otchere
+- field: maintainer
+  applies_to:
+  - CATALOG.yaml
+  value: TechNeHub Labs
+denylist:
+  rule: A named agent, model or assistant must not appear in an authorship-bearing field of a published
+    artefact. Agent roles belong in the change request chain.
+  terms:
+  - hermes
+  - earchitect
+  - minimax
+  - gpt
+  - claude
+  - gemini
+  - copilot
+  - chatgpt

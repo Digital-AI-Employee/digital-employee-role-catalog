@@ -1,0 +1,11 @@
+version: 1.0.0
+upstream:
+  repository: technehub-labs/dea-metamodel
+  tag: v1.0.0
+  commit: 8da4ebf96f9855a1a1571952f225aaba36951183
+  path: metamodel/dea-metamodel.yaml
+  sha256: 1dbf8ac92193b24ae93cab52f362872324307014e14494dd3f3f71fa17e8d546
+note: The immutable pin on the upstream metamodel release this catalogue's records are written against.
+  Distinct from metamodel-pointer.yaml, which is the allocation projection. The upstream release declares
+  status draft in its own header despite version 1.0.0; the tag is real and the content hash is reproducible,
+  and the upstream's self-declared draft status is recorded rather than smoothed over.

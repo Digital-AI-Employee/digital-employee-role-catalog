@@ -1,0 +1,34 @@
+id: de:role-class-process-coordinator
+type: DigitalEmployeeRoleClass
+name: Process Coordinator
+description: 'The Process Coordinator class: Digital Employee work of the kind Workflow manager, scheduler,
+  compliance checker. A class classifies work; it is not a position, and it does not itself discharge
+  duties.'
+version: 0.1.0
+lifecycle_status: active
+tags:
+- digital-employee
+- role-class
+- appendix-a
+ecf:
+  primary:
+    domain: agency-organization
+    stage: operate
+  secondary:
+  - domain: governance-existence
+    stage: oversee
+relationships: []
+metadata:
+  catalog: Digital-AI-Employee/digital-employee-role-catalog
+  metamodel_version: v1.0.0
+  entity_path: entities/v1-alpha/p/de:role-class-process-coordinator/de:role-class-process-coordinator.yaml
+  evidence_rating: E1
+  classification: local-concept-type
+  upstream_role_mapping: unverified
+  source: Digital-AI-Employee/digital-employee, specification Appendix A
+  example_roles: Workflow manager, scheduler, compliance checker.
+  human_interaction_mode: Assist -> Augment
+  risk_level: Medium
+  upstream_role_mapping_note: The source Appendix A gives role CATEGORIES, not enterprise role records.
+    This record is a class of Digital Employee work, not an upstream dea:Role instance, and no upstream
+    role mapping is claimed. See docs/distinctness-register.md.

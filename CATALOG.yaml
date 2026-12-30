@@ -1,0 +1,66 @@
+catalog:
+  abbreviation: DEROLE
+  entity_id: dea:entity-digital-employee-role
+  metamodel_version: v1.0.0
+  repo: Digital-AI-Employee/digital-employee-role-catalog
+  status: active
+  description: 'Digital Employee roles, in two tiers: role CLASSES, which classify the kinds of work a
+    Digital Employee may do, and specific roles, which are the deontically complete positions a Digital
+    Employee holds. This catalogue specialises the upstream role concept for the employment relation.
+    It does not duplicate upstream enterprise roles: where a Digital Employee role expresses a responsibility
+    that recurs in the wider enterprise, it is contributed upstream rather than held privately.'
+  counts:
+    entities: 9
+    canonical: 9
+  cross_cutting:
+    entities: entities/
+    schemas: schemas/
+    validators: scripts/
+    change_requests: change-requests/
+    contributions_queue: contributions/
+  entities:
+  - id: de:role-class-creative-partner
+    path: entities/v1-alpha/c/de:role-class-creative-partner/de:role-class-creative-partner.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-class-customer-interface
+    path: entities/v1-alpha/c/de:role-class-customer-interface/de:role-class-customer-interface.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-class-decision-support
+    path: entities/v1-alpha/d/de:role-class-decision-support/de:role-class-decision-support.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-class-information-worker
+    path: entities/v1-alpha/i/de:role-class-information-worker/de:role-class-information-worker.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-class-knowledge-specialist
+    path: entities/v1-alpha/k/de:role-class-knowledge-specialist/de:role-class-knowledge-specialist.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-class-process-coordinator
+    path: entities/v1-alpha/p/de:role-class-process-coordinator/de:role-class-process-coordinator.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-digital-workforce-supervisor
+    path: entities/v1-alpha/d/de:role-digital-workforce-supervisor/de:role-digital-workforce-supervisor.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-evidence-review-assistant
+    path: entities/v1-alpha/e/de:role-evidence-review-assistant/de:role-evidence-review-assistant.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-service-request-triage-analyst
+    path: entities/v1-alpha/s/de:role-service-request-triage-analyst/de:role-service-request-triage-analyst.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'

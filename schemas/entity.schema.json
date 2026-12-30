@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Digital-AI-Employee/digital-employee-role-catalog/schemas/entity.schema.json",
+  "title": "Digital Employee role record",
+  "description": "The envelope of a record in this catalogue: a role CLASS or a specific role. The metamodel owns the entity semantics; this schema governs the local record shape and the deontic properties a specific role must carry.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "description",
+    "version",
+    "lifecycle_status",
+    "metadata"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^de:[a-z0-9-]+$"
+    },
+    "type": {
+      "enum": [
+        "DigitalEmployeeRoleClass",
+        "DigitalEmployeeRole"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "proposed",
+        "planned",
+        "scaffold",
+        "active",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ecf": {
+      "type": "object",
+      "required": [
+        "primary"
+      ],
+      "properties": {
+        "primary": {
+          "type": "object",
+          "required": [
+            "domain",
+            "stage"
+          ],
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "stage": {
+              "type": "string"
+            }
+          }
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "domain",
+              "stage"
+            ],
+            "properties": {
+              "domain": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "role_class": {
+      "type": "string",
+      "description": "The class this specific role specialises. Required on a specific role."
+    },
+    "duties": {
+      "type": "object",
+      "description": "What the role discharges, and what it explicitly does not.",
+      "required": [
+        "discharged",
+        "excluded"
+      ],
+      "properties": {
+        "discharged": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "What the role does not do. An exclusion set is part of the definition."
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "description": "What the role may decide alone, and where it must escalate.",
+      "required": [
+        "decides_alone",
+        "escalates_at"
+      ],
+      "properties": {
+        "decides_alone": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "escalates_at": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "The point at which the role must escalate. Authority is a boundary, not a level."
+        },
+        "delegation": {
+          "type": "object",
+          "properties": {
+            "granted_by": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "revocation_terms": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "required": [
+        "target_actor_id",
+        "triggers"
+      ],
+      "properties": {
+        "target_actor_id": {
+          "type": "string"
+        },
+        "triggers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "oversight": {
+      "type": "object",
+      "required": [
+        "pattern",
+        "frequency"
+      ],
+      "properties": {
+        "pattern": {
+          "type": "string"
+        },
+        "frequency": {
+          "type": "string"
+        },
+        "sampling": {
+          "type": "string"
+        }
+      }
+    },
+    "accountable_principal": {
+      "type": "object",
+      "description": "The actor answerable for the role. Distinct from the escalation target: escalation is a route upward under pressure; accountability is standing.",
+      "required": [
+        "actor_id"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string"
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "catalog",
+        "metamodel_version",
+        "entity_path"
+      ],
+      "properties": {
+        "catalog": {
+          "type": "string"
+        },
+        "metamodel_version": {
+          "type": "string"
+        },
+        "entity_path": {
+          "type": "string"
+        },
+        "evidence_rating": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ]
+        },
+        "evidence_ladder": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "classification": {
+          "type": "string"
+        },
+        "upstream_role_mapping": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "DigitalEmployeeRole"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "role_class",
+          "duties",
+          "authority",
+          "escalation",
+          "oversight",
+          "accountable_principal"
+        ]
+      }
+    }
+  ]
+}
