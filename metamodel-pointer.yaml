@@ -1,0 +1,19 @@
+version: 1.0.0
+source: technehub-labs/dea-architecture-framework
+source_tag: v0.9.5
+note: 'The allocation projection: where this catalogue''s entities sit in the OpenDEA model. The immutable
+  content pin on the upstream metamodel is in upstream-pin.yaml. The two are distinct and must not be
+  conflated.'
+allocation:
+- entity: dea:Role
+  class_alias: ROL
+  layer: L3
+  building_block: L3-people-skills-culture
+  note: This catalogue specialises dea:Role for the employment relation. It does not redefine it; the
+    record shape is owned by dea-metamodel.
+- entity: dea:Agent
+  class_alias: AGT
+  layer: L3
+  building_block: L3-people-skills-culture
+  note: 'The agent-level deontic capability a Digital Employee role requires: authority, policy boundary,
+    goals, state, memory, decision mechanism, actions, observability.'
