@@ -15,3 +15,27 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
+
+---
+
+## Attribution
+
+This repository is part of the TechNeHub Labs Digital Enterprise Architecture
+(DEA) open reference framework. See https://github.com/technehub-labs for the
+full set of DEA repositories.
+
+This repository is licensed under two licences, by artefact class.
+
+  Content (Apache-2.0, ./LICENSE): the catalogue records, the catalogue index,
+  the method documents and the schemas.
+
+  Software (MIT, ./scripts/LICENSE): the validation script and the tooling
+  under scripts/.
+
+The split follows the upstream OpenDEA convention: every upstream content
+repository carries an Apache-2.0 LICENSE and a NOTICE file in this form, and a
+subtree carrying software carries its own MIT LICENSE.
+
+## Third-party attributions
+
+None.
